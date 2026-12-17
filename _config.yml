@@ -1,0 +1,37 @@
+title: resolve-aac-linux
+description: Automated AAC playback and MP4 AAC export for DaVinci Resolve Studio on Bazzite and Linux.
+url: "https://coreydwillis.github.io"
+baseurl: "/resolve-aac-linux"
+repo_url: "https://github.com/coreydwillis/resolve-aac-linux"
+hub_url: "https://coreydwillis.github.io/my-linux-configs/"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-relative-links
+  - jekyll-titles-from-headings
+  - jekyll-seo-tag
+
+relative_links:
+  enabled: true
+  collections: true
+
+titles_from_headings:
+  enabled: true
+  strip_title: false
+  collections: true
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - tests/
+  - .gitignore
+  - .github/
+  - __pycache__/

@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Syntax check installer
+        run: bash -n install-cli.sh
+
+      - name: Package release archive
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          stage="resolve-aac-linux-${TAG_NAME}"
+          mkdir -p "${stage}/docs"
+          cp resolve_aac.py sources.json install-cli.sh README.md NOTICE.md LICENSE CHANGELOG.md "${stage}/"
+          cp docs/*.md "${stage}/docs/"
+          tar -czf "${stage}.tar.gz" "${stage}"
+          sha256sum "${stage}.tar.gz" > "${stage}.tar.gz.sha256"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          stage="resolve-aac-linux-${TAG_NAME}"
+          gh release create "${TAG_NAME}" \
+            "${stage}.tar.gz" \
+            "${stage}.tar.gz.sha256" \
+            resolve_aac.py \
+            sources.json \
+            install-cli.sh \
+            --title "resolve-aac-linux ${TAG_NAME}" \
+            --generate-notes

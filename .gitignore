@@ -1,0 +1,24 @@
+# Python bytecode and virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+
+# Never commit Blackmagic SDK files, Resolve binaries, or built plugin releases
+CodecPlugin/
+*IOPluginDefs.h
+*IOPluginProps.h
+*.dvcp
+*.dvcp.bundle/
+aac-plugin-release/
+*.tar.gz
+*.tar.gz.sha256
+
+# Local caches, logs, Jekyll, and Flatpak build directories
+.cache/
+.build-dir/
+.repo/
+_site/
+.jekyll-cache/
+.sass-cache/
+*.log
+.DS_Store

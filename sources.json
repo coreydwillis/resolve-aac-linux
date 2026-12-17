@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "upstream": {
+    "name": "hexitnz/resolve-linux-aac-full",
+    "repo_url": "https://github.com/hexitnz/resolve-linux-aac-full.git",
+    "github_repo": "hexitnz/resolve-linux-aac-full",
+    "ref": "4308eb6",
+    "license": "GPL-2.0-only",
+    "notes": "Merged AAC decoder bridge and FDK-AAC encoder with ESDS and ADTS support."
+  },
+  "verified_resolve_versions": [
+    "21.0.4.0005",
+    "21.1.1.0010",
+    "21.2.1",
+    "21.2.2",
+    "21.2.6"
+  ],
+  "fallback_upstreams": [
+    "https://github.com/hexitnz/resolve-linux-aac-full",
+    "https://github.com/GloriousEggroll/dvcp-aac"
+  ]
+}
