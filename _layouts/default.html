@@ -49,6 +49,7 @@
         </div>
         <div class="nav-group">
           <div class="nav-heading">Project</div>
+          <a class="nav-link{% if page.url contains '/CHANGELOG' %} active{% endif %}" href="{{ '/CHANGELOG.html' | relative_url }}">Changelog</a>
           <a class="nav-link{% if page.url contains '/NOTICE' %} active{% endif %}" href="{{ '/NOTICE.html' | relative_url }}">Notices &amp; Licensing</a>
           <a class="nav-link" href="{{ site.hub_url }}">Linux &amp; Bazzite Configs</a>
         </div>
