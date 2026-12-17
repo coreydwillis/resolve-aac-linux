@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/icon.svg' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <script>
     (function () {
@@ -20,7 +21,10 @@
     <div class="topbar-inner">
       <div class="topbar-left">
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation">Menu</button>
-        <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+        <a class="brand" href="{{ '/' | relative_url }}">
+          <img class="brand-icon" src="{{ '/assets/img/icon.svg' | relative_url }}" alt="">
+          <span>{{ site.title }}</span>
+        </a>
       </div>
       <div class="topbar-right">
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">Theme</button>

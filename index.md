@@ -4,8 +4,13 @@ description: Add AAC audio playback and MP4 AAC export to DaVinci Resolve Studio
 ---
 
 <div class="hero">
-  <span class="hero-badge">Linux x86-64 / Bazzite / Distrobox</span>
-  <h1>AAC Support for DaVinci Resolve Studio on Linux</h1>
+  <div class="hero-header">
+    <img class="hero-icon" src="{{ '/assets/img/icon.svg' | relative_url }}" alt="Resolve AAC for Linux icon">
+    <div>
+      <span class="hero-badge">Linux x86-64 / Bazzite / Distrobox</span>
+      <h1>AAC Support for DaVinci Resolve Studio on Linux</h1>
+    </div>
+  </div>
   <p class="hero-lead">
     Install and maintain AAC timeline playback and MP4 AAC export in DaVinci Resolve Studio 21+ without transcoding footage or patching the Resolve binary on disk.
   </p>
