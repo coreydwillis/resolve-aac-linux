@@ -1,29 +1,30 @@
 # resolve-aac-linux
 
-> **Documentation Website:** [coreydwillis.github.io/resolve-aac-linux](https://coreydwillis.github.io/resolve-aac-linux/)
+> **Docs Website:** [coreydwillis.github.io/resolve-aac-linux](https://coreydwillis.github.io/resolve-aac-linux/)
 
-A zero-dependency CLI for installing, verifying, and maintaining AAC audio import/playback and MP4 AAC export in **DaVinci Resolve Studio 21+** on Linux, with first-class support for **Bazzite Linux** (`davincibox` / Distrobox) and traditional distros.
+CLI tool for installing, checking, and maintaining AAC audio playback and MP4 AAC export plugins in **DaVinci Resolve Studio 21+** on Linux. Supports **Bazzite Linux** (`davincibox` / Distrobox), other immutable distros, and native Linux installs.
 
-Powered by the upstream [hexitnz/resolve-linux-aac-full](https://github.com/hexitnz/resolve-linux-aac-full) in-memory decoder bridge and FDK-AAC encoder plugins. Your DaVinci Resolve executable, bundled libraries, and media files are never modified on disk.
+Wraps [hexitnz/resolve-linux-aac-full](https://github.com/hexitnz/resolve-linux-aac-full) (in-memory decoder bridge and FDK-AAC encoder). DaVinci Resolve's executable, bundled libraries, and media files are never modified on disk.
 
 > **Requirement:** DaVinci Resolve **Studio** on Linux x86-64. Blackmagic Design disables third-party `IOPlugins` in the free Linux edition.
 
-## Why Use This Wrapper?
+## What It Does
 
-* **Built for Bazzite and immutable Linux:** Automatically detects `davincibox` (without waking stopped unrelated Distrobox containers), avoids the empty host `/opt/resolve` trap, extracts only the 6 required SDK files to a temporary directory, builds on the host with Podman or Docker, installs inside the container, and cleans up automatically.
-* **Fast recovery after Resolve updates:** Caches your verified release package under `~/.local/share/resolve-aac/`. After minor Resolve Studio updates where signatures still match, `resolve-aac reapply` verifies and restores AAC support in seconds.
-* **No lock-in when Resolve breaks signatures:** Override the upstream repository or commit directly with `--repo` / `--ref`, install any verified `.tar.gz` archive with `--archive`, or follow the standalone [Manual Fallback Guide](docs/manual-fallback.md).
-* **Zero host dependencies:** Single Python 3.8+ standard-library script. No `jq`, no `pip`, and no host C++ compiler packages required.
+* Detects `davincibox` and running Distrobox containers without waking stopped boxes, and checks `/opt/resolve/bin/resolve` so empty host `/opt/resolve` directories are ignored.
+* Copies only the 6 required CodecPlugin SDK files out of `davincibox` to a temporary directory, runs the upstream Rocky Linux 8 Podman/Docker build on the host, verifies `SHA256SUMS`, installs inside the container, and deletes the temporary SDK copy on exit.
+* Caches the built release under `~/.local/share/resolve-aac/` so minor Resolve updates can be restored in a few seconds with `resolve-aac reapply`.
+* Accepts `--repo` / `--ref` or `--archive` overrides so you can switch to a newer community fork immediately if a Resolve update changes binary signatures.
+* Uses only the Python 3.8+ standard library (no `jq`, `pip`, or host C++ toolchain required).
 
-## Quick Start (Bazzite and Linux)
+## Quick Start
 
-### Option 1: Install `resolve-aac` into `~/.local/bin` (persists across Bazzite updates)
+### 1. Install `resolve-aac` into `~/.local/bin`
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/coreydwillis/resolve-aac-linux/main/install-cli.sh | bash
 ```
 
-Or clone the repository if you prefer inspecting before installing:
+Or install from a local clone:
 
 ```bash
 git clone https://github.com/coreydwillis/resolve-aac-linux.git
@@ -31,86 +32,83 @@ cd resolve-aac-linux
 ./install-cli.sh
 ```
 
-### Option 2: Check Your Environment and Install
+### 2. Inspect your system and install the plugins
 
-Fully quit DaVinci Resolve Studio, then run from your **host** terminal (not inside `davincibox`):
+Close DaVinci Resolve Studio completely, then run from your **host** terminal (not inside `davincibox`):
 
 ```bash
 resolve-aac doctor
 resolve-aac install
 ```
 
-Preview every command first without changing anything:
+To preview planned commands without making changes:
 
 ```bash
 resolve-aac install --dry-run
 ```
 
-## Everyday Commands
+## Commands
 
 ```bash
-# Inspect OS, davincibox/native target, SDK availability, and installed plugins
+# Check OS, davincibox/native target, SDK files, and installed plugins
 resolve-aac doctor
 
-# Show recent ResolveDebug.txt AAC/IOPlugins lines and the bridge debug command
+# Include recent ResolveDebug.txt AAC/IOPlugins lines and the debug launch command
 resolve-aac doctor --logs
 
-# Build (or reuse cache), verify signatures, and install both decoder and encoder
+# Build (or reuse cache), verify signatures, and install both plugins
 resolve-aac install
 
-# Build from source while keeping the Rocky Linux 8 builder image cached for faster rebuilds
+# Build from source and keep the Rocky Linux 8 builder image for faster rebuilds
 resolve-aac install --build --keep-builder-image
 
-# Install only the AAC decoder (omit the FDK-AAC export plugin)
+# Build and install only the AAC decoder (omit the encoder plugin)
 resolve-aac install --build --decode-only
 
-# Install from an existing local release archive or directory (no Podman build needed)
+# Install from an existing local release archive or directory (skips container build)
 resolve-aac install --archive ~/Downloads/aac-plugin-release.tar.gz
 resolve-aac install --release-dir ~/aac-plugin-release
 
 # Download the latest checksum-verified GitHub release archive (when upstream publishes one)
 resolve-aac install --prebuilt
 
-# Fast reinstall after a DaVinci Resolve Studio update
+# Re-check signatures and reinstall cached plugins after a Resolve Studio update
 resolve-aac reapply
 
-# Cleanly undo the scripted plugin installation
+# Undo the scripted plugin installation
 resolve-aac uninstall
 
-# Generate Flatpak IOPlugin extension manifests or export an OSTree repo (optional)
+# Generate Flatpak IOPlugin extension manifests or export an OSTree repo
 resolve-aac build-flatpak --manifest-only --output ./flatpak-out
 ```
 
 ## Handling DaVinci Resolve Studio Updates
 
-1. **Minor Resolve updates (signatures unchanged):**
+1. **Minor updates (binary signatures unchanged):**
    Close Resolve and run:
    ```bash
    resolve-aac reapply
    ```
-   `reapply` runs `check-resolve` against the new Resolve binary before touching `IOPlugins`. If signatures still match, both plugins are restored in seconds.
+   `reapply` runs `check-resolve` against the updated Resolve binary before touching `IOPlugins`. If signatures still match, both plugins are restored from cache.
 
-2. **Major Resolve updates (signatures changed, upstream fork fixed before this repo updates `sources.json`):**
-   Point `resolve-aac` directly at the updated fork or branch without waiting:
+2. **Major updates (signatures changed before `sources.json` is updated):**
+   Build directly from an updated upstream fork or install a downloaded release tarball:
    ```bash
    resolve-aac install --repo https://github.com/<user>/resolve-linux-aac-full --ref <branch-or-tag>
-   ```
-   Or install a verified release tarball directly:
-   ```bash
    resolve-aac install --archive ~/Downloads/aac-plugin-release.tar.gz
    ```
 
-3. **No signature update available yet (or manual steps preferred):**
-   See [docs/manual-fallback.md](docs/manual-fallback.md) for the complete copy-paste build/install sequence, safe uninstall steps, and upstream links to watch.
+3. **No signature fix available yet (or manual steps preferred):**
+   See [docs/manual-fallback.md](docs/manual-fallback.md) for manual build/install commands, clean uninstall steps, and upstream repositories to check.
 
-## Important Safety Rules
+## Safety Notes
 
-* **Never stack AAC fixes:** Do not combine `resolve-linux-aac-full` with executable patchers such as `resolve-aacfix`. Restore stock Resolve binaries before installing.
-* **Test with a fresh clip:** After installing, import an AAC MP4 clip that was not previously imported into your project (earlier clips may retain a cached silent waveform).
+* **Do not stack AAC fixes:** Never combine `resolve-linux-aac-full` with executable patchers such as `resolve-aacfix`. Restore stock Resolve files before installing.
+* **Test with a fresh clip:** Previously imported clips can keep a cached silent waveform in the project. Test with an AAC MP4 clip that has not been imported yet.
 * **Troubleshooting:** See [docs/troubleshooting.md](docs/troubleshooting.md).
-* **Flatpak note:** See [docs/flatpak.md](docs/flatpak.md) for the planned `com.blackmagic.ResolveStudio` extension workflow.
+* **Flatpak extensions:** See [docs/flatpak.md](docs/flatpak.md).
 
-## Credits and Licensing
+## Licensing and Credits
 
-* This manager CLI and documentation are licensed under the **MIT License** (see [LICENSE](LICENSE)).
-* Upstream plugin source, FDK-AAC attribution, and codec notices are documented in [NOTICE.md](NOTICE.md).
+* CLI wrapper and documentation: **MIT License** ([LICENSE](LICENSE)).
+* Upstream plugin source (`GPL-2.0-only`), FDK-AAC license, and codec notices: [NOTICE.md](NOTICE.md).

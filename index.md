@@ -1,47 +1,45 @@
 ---
 title: Getting Started
-description: Enable native AAC audio playback and MP4 AAC export in DaVinci Resolve Studio on Bazzite and Linux.
+description: Add AAC audio playback and MP4 AAC export to DaVinci Resolve Studio on Bazzite and Linux.
 ---
 
 <div class="hero">
-  <span class="hero-badge">Bazzite Linux + Distrobox + Native Linux</span>
-  <h1>DaVinci Resolve Studio AAC Support, Made Simple</h1>
+  <span class="hero-badge">Linux x86-64 / Bazzite / Distrobox</span>
+  <h1>AAC Support for DaVinci Resolve Studio on Linux</h1>
   <p class="hero-lead">
-    Add native AAC audio timeline playback and MP4 AAC export to DaVinci Resolve Studio 21+ on Linux without transcoding your media or patching Resolve binaries on disk.
+    Install and maintain AAC timeline playback and MP4 AAC export in DaVinci Resolve Studio 21+ without transcoding footage or patching the Resolve binary on disk.
   </p>
   <div class="hero-actions">
-    <a class="btn btn-primary" href="#quick-start">Quick Start (2 Commands)</a>
-    <a class="btn btn-secondary" href="{{ '/docs/manual-fallback.html' | relative_url }}">Manual Fallback Guide</a>
+    <a class="btn btn-primary" href="#quick-start">Quick Start</a>
+    <a class="btn btn-secondary" href="{{ '/docs/manual-fallback.html' | relative_url }}">Manual Instructions</a>
   </div>
 </div>
 
-## Before You Start
+## Requirements
 
-* **DaVinci Resolve Studio** is required (third-party `IOPlugins` are disabled in the free Linux edition).
-* **Bazzite users:** Make sure Resolve Studio is installed via `ujust install-resolve` (`davincibox`), and run the commands below from your **host terminal** (not inside `davincibox`).
-* **Close DaVinci Resolve Studio** completely before installing or reapplying plugins.
-* **Never stack AAC fixes:** Do not combine this tool with executable patchers such as `resolve-aacfix`.
-
----
+* **DaVinci Resolve Studio** on Linux x86-64. The free Linux edition disables third-party `IOPlugins`.
+* **Bazzite users:** Install Resolve Studio via `ujust install-resolve` (`davincibox`), and run `resolve-aac` from the **host terminal** (not inside `davincibox`).
+* **Close DaVinci Resolve Studio** before installing, reapplying, or removing plugins.
+* **Do not combine AAC fixes:** Do not install this alongside executable patchers such as `resolve-aacfix`.
 
 ## Quick Start
 
-### 1. Install `resolve-aac` into `~/.local/bin`
+### 1. Install `resolve-aac`
 
-This persists across Bazzite OS updates and requires only Python 3.8+ (already included with Bazzite):
+Installs into `~/.local/bin/resolve-aac` (persists across Bazzite OS updates; requires Python 3.8+):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/coreydwillis/resolve-aac-linux/main/install-cli.sh | bash
 ```
 
-### 2. Inspect your system and install the plugins
+### 2. Check your environment and install
 
 ```bash
 resolve-aac doctor
 resolve-aac install
 ```
 
-Want to preview every step before changing anything? Run:
+To preview the planned commands without making changes:
 
 ```bash
 resolve-aac install --dry-run
@@ -50,28 +48,26 @@ resolve-aac install --dry-run
 ### 3. Verify in DaVinci Resolve Studio
 
 1. Launch **DaVinci Resolve Studio**.
-2. Import a fresh **MP4 file with AAC audio** (not previously imported into that project) and confirm the waveform and audio play.
-3. On the **Deliver** page, export a short **MP4** using **AAC 2.0 (FDK-AAC)** and confirm playback.
+2. Import an **MP4 clip with AAC audio** that has not been imported into that project before, and confirm the waveform and playback audio work.
+3. On the **Deliver** page, export a short **MP4** with **AAC 2.0 (FDK-AAC)** and confirm the output plays with audio.
 
----
-
-## Choose Your Guide
+## Documentation
 
 <div class="card-grid">
-  <a class="card" href="{{ '/README.html' | relative_url }}">
-    <h3>CLI Reference &amp; Options</h3>
-    <p>All <code>resolve-aac</code> subcommands, flags (<code>--prebuilt</code>, <code>--decode-only</code>, <code>--keep-builder-image</code>), and everyday usage.</p>
+  <a class="card" href="{{ '/docs/cli-reference.html' | relative_url }}">
+    <h3>CLI Reference</h3>
+    <p>Subcommands, flags (<code>--prebuilt</code>, <code>--decode-only</code>, <code>--keep-builder-image</code>), and update workflows.</p>
   </a>
   <a class="card" href="{{ '/docs/manual-fallback.html' | relative_url }}">
-    <h3>Resolve Updates &amp; Manual Fallback</h3>
-    <p>Fast <code>resolve-aac reapply</code> after updates, overriding upstream forks with <code>--repo</code>/<code>--ref</code>, and copy-paste manual steps.</p>
+    <h3>Updates &amp; Manual Fallback</h3>
+    <p>Run <code>resolve-aac reapply</code> after updates, override upstream forks with <code>--repo</code>/<code>--ref</code>, or build manually.</p>
   </a>
   <a class="card" href="{{ '/docs/troubleshooting.html' | relative_url }}">
-    <h3>Troubleshooting &amp; Logs</h3>
-    <p>Diagnose missing waveforms or codecs using <code>resolve-aac doctor --logs</code> and <code>RESOLVE_AAC_LOG=/tmp/resolve-aac.log</code>.</p>
+    <h3>Troubleshooting</h3>
+    <p>Check loaded plugins with <code>resolve-aac doctor --logs</code> and capture bridge logs via <code>RESOLVE_AAC_LOG=/tmp/resolve-aac.log</code>.</p>
   </a>
   <a class="card" href="{{ '/docs/flatpak.html' | relative_url }}">
-    <h3>Flatpak Extension Blueprint</h3>
-    <p>Packaging ABI-verified Rocky Linux 8 plugin bundles for <code>com.blackmagic.ResolveStudio</code> Flatpak installations.</p>
+    <h3>Flatpak Extensions</h3>
+    <p>Generate manifests and export OSTree extensions for <code>com.blackmagic.ResolveStudio</code> Flatpak builds.</p>
   </a>
 </div>

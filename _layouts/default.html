@@ -34,14 +34,14 @@
       <nav>
         <div class="nav-group">
           <div class="nav-heading">Get Started</div>
-          <a class="nav-link{% if page.url == '/' or page.url == '/index.html' %} active{% endif %}" href="{{ '/' | relative_url }}">Onboarding &amp; Quick Start</a>
-          <a class="nav-link{% if page.url == '/README.html' %} active{% endif %}" href="{{ '/README.html' | relative_url }}">CLI Reference</a>
+          <a class="nav-link{% if page.url == '/' or page.url == '/index.html' %} active{% endif %}" href="{{ '/' | relative_url }}">Getting Started</a>
+          <a class="nav-link{% if page.url contains '/docs/cli-reference' %} active{% endif %}" href="{{ '/docs/cli-reference.html' | relative_url }}">CLI Reference</a>
         </div>
         <div class="nav-group">
           <div class="nav-heading">Guides</div>
           <a class="nav-link{% if page.url contains '/docs/manual-fallback' %} active{% endif %}" href="{{ '/docs/manual-fallback.html' | relative_url }}">Updates &amp; Manual Fallback</a>
           <a class="nav-link{% if page.url contains '/docs/troubleshooting' %} active{% endif %}" href="{{ '/docs/troubleshooting.html' | relative_url }}">Troubleshooting</a>
-          <a class="nav-link{% if page.url contains '/docs/flatpak' %} active{% endif %}" href="{{ '/docs/flatpak.html' | relative_url }}">Flatpak Blueprint</a>
+          <a class="nav-link{% if page.url contains '/docs/flatpak' %} active{% endif %}" href="{{ '/docs/flatpak.html' | relative_url }}">Flatpak Extensions</a>
         </div>
         <div class="nav-group">
           <div class="nav-heading">Project</div>

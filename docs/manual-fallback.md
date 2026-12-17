@@ -6,9 +6,7 @@ Use this guide if:
 
 > **Important:** Never stack `resolve-linux-aac-full` with executable-patching fixes such as `josephg/resolve-aacfix`. Always install onto a stock DaVinci Resolve Studio binary.
 
----
-
-## 1. Fast Override When a Newer Upstream Fork Exists
+## 1. Override Upstream Without Waiting for `sources.json`
 
 If a newer commit or community fork already added signatures for your Resolve version, you do not need to wait for `sources.json` to be updated:
 
@@ -23,8 +21,6 @@ resolve-aac install --archive ~/Downloads/aac-plugin-release.tar.gz
 Upstream repositories to check for updated signatures:
 * [hexitnz/resolve-linux-aac-full](https://github.com/hexitnz/resolve-linux-aac-full)
 * [GloriousEggroll/dvcp-aac](https://github.com/GloriousEggroll/dvcp-aac)
-
----
 
 ## 2. Full Manual Build and Install (Bazzite / `davincibox`)
 
@@ -82,8 +78,6 @@ distrobox enter davincibox -- sudo python3 install.py install --root /opt/resolv
 rm -rf "$HOME/.cache/resolve-sdk"
 ```
 
----
-
 ## 3. Full Manual Build and Install (Native Linux Distro)
 
 On Fedora, Arch, Ubuntu, Debian, Mint, or openSUSE where DaVinci Resolve Studio lives directly at `/opt/resolve` on the host:
@@ -100,9 +94,7 @@ sudo python3 install.py install --root /opt/resolve
 
 Use `--runtime docker` if you use Docker instead of Podman, or `--decode-only` to omit the encoder plugin.
 
----
-
-## 4. Safe Cleanup While Waiting for a Signature Update
+## 4. Clean Uninstall While Waiting for a Signature Update
 
 If a Resolve update breaks binary signatures, the decoder bridge automatically stays inactive and refuses to patch memory. If you prefer to remove the bundles completely until a new build is ready:
 
